@@ -10,6 +10,8 @@ Durante o dia você rastreia cada meta, incluindo as metas padrões e metas pers
 
 Para deixar o app um pouco mais divertido, cada dia completo vira uma conquista temática, com sequências e um calendário do seu progresso.
 
+O app também aprende com o seu histórico e mostra quando o dia pede atenção extra.
+
 Ele é grátis, sem anúncios, sem assinatura e sem cadastro.
 
 **Disponível na [App Store](https://apps.apple.com/us/app/gym-nutshell/id6774739305)** para iPhone, iPad, Apple Watch e Mac com Apple Silicon.
@@ -194,6 +196,8 @@ Nutshell was born from my gym routine. I always need to remember to hit my daily
 Throughout the day, you track each goal, including the default goals and customizable goals, and get notifications along the way.
 
 To make the app a bit more fun, every completed day becomes a themed achievement, with streaks and a calendar of your progress.
+
+The app also learns from your history and shows when the day calls for extra attention.
 
 It's free, with no ads, no subscription and no sign-up.
 
