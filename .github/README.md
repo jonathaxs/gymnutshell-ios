@@ -4,9 +4,9 @@
 
 _Rastreie metas de nutrição, sono, suplementos e libere conquistas._
 
-O Nutshell nasceu da minha rotina de academia. Eu precisava lembrar de bater as metas de proteínas, carboidratos, água, sono e outros em um só lugar, mas não achei nenhum app que fizesse tudo isso junto.
+O Nutshell nasceu da minha rotina de academia. Eu vivo precisando lembrar de bater as metas diárias de proteínas, água, creatina e etc em um só lugar, mas não achei nenhum app que fizesse tudo isso junto.
 
-Durante o dia, você rastreia cada meta com um slider simples, incluindo as metas padrões e outras metas personalizáveis, e recebe notificações ao longo do dia.
+Durante o dia você rastreia cada meta, incluindo as metas padrões e metas personalizáveis, e recebe notificações ao longo do dia.
 
 Para deixar o app um pouco mais divertido, cada dia completo vira uma conquista temática, com sequências e um calendário do seu progresso.
 
@@ -189,9 +189,9 @@ Desenvolvido por **Jonathas Motta** ([@jonathaxs](https://github.com/jonathaxs))
 
 _Track nutrition, sleep and supplement goals and unlock achievements._
 
-Nutshell grew out of my gym routine. I needed to remember to hit my protein, carbs, water, sleep and other goals in one place, but I couldn't find an app that did all of that together.
+Nutshell was born from my gym routine. I always need to remember to hit my daily protein, water, creatine, and other goals in one place, but I couldn't find an app that did it all together.
 
-During the day, you track each goal with a simple slider, including the default goals and your own custom ones, and get notifications throughout the day.
+Throughout the day, you track each goal, including the default goals and customizable goals, and get notifications along the way.
 
 To make the app a bit more fun, every completed day becomes a themed achievement, with streaks and a calendar of your progress.
 
