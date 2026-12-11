@@ -16,7 +16,7 @@ Ele é grátis, sem anúncios, sem assinatura e sem cadastro.
 
 **Disponível na [App Store](https://apps.apple.com/us/app/gym-nutshell/id6774739305)** para iPhone, iPad, Apple Watch e Mac com Apple Silicon.
 
-## Funcionalidades - Versão 2.0
+## Funcionalidades
 
 **Hoje**
 - Data com a frase do dia, que mostra como o seu dia tende a ser (ver "Frase do dia com machine learning").
@@ -203,7 +203,7 @@ It's free, with no ads, no subscription and no sign-up.
 
 **Available on the [App Store](https://apps.apple.com/us/app/gym-nutshell/id6774739305)** for iPhone, iPad, Apple Watch and Macs with Apple Silicon.
 
-## Features - Version 2.0
+## Features
 
 **Today**
 - The date with the daily insight, a line that shows how your day is likely to go (see "Daily insight with machine learning").
