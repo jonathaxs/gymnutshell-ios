@@ -592,6 +592,11 @@
 "notifications.kind.progress.body"          = "目標を達成するたびに、次の成果に近づきます。";
 "notifications.kind.progress.footer"        = "今日のレベルアップに必要な進捗を定期的にお知らせします。";
 
+"notifications.kind.dayEnding.title" = "1日の終わり";
+"notifications.kind.dayEnding.description" = "22時に、記録し忘れがないかお知らせします。";
+"notifications.kind.dayEnding.alertTitle" = "今日ももうすぐ終わりです";
+"notifications.kind.dayEnding.body" = "記録し忘れはありませんか？今すぐ記録しましょう。";
+
 "notifications.kind.achievement.title"      = "毎日の成果";
 "notifications.kind.achievement.description" = "深夜0時に、その日にアンロックされた成果を通知します。";
 "notifications.kind.achievement.body"       = "今日は「%@」を達成しました。";

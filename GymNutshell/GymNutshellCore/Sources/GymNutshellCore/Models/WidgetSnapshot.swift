@@ -238,7 +238,7 @@ extension WidgetSnapshot {
         return String(localized: String.LocalizationValue(locKey), bundle: .gymNutshellCore)
     }
 
-    private static func intakeProgress(key: String, defaults: UserDefaults) -> Double {
+    static func intakeProgress(key: String, defaults: UserDefaults) -> Double {
         switch key {
         case "tracking.workout":
             if defaults.bool(forKey: "workoutRestDay") { return 1.0 }

@@ -610,6 +610,11 @@
 "notifications.kind.progress.body"          = "Fiecare obiectiv contează pentru următoarea ta realizare.";
 "notifications.kind.progress.footer"        = "Mementouri periodice care îți arată cât mai ai pentru a trece la nivelul următor azi.";
 
+"notifications.kind.dayEnding.title" = "Sfârșitul zilei";
+"notifications.kind.dayEnding.description" = "Îți amintește la ora 22:00 să notezi ce lipsește.";
+"notifications.kind.dayEnding.alertTitle" = "Ziua se apropie de sfârșit";
+"notifications.kind.dayEnding.body" = "Ai uitat să notezi ceva? Fă-o acum.";
+
 "notifications.kind.achievement.title"      = "Realizarea zilei";
 "notifications.kind.achievement.description" = "Te anunță, la miezul nopții, ce realizare ai deblocat în acea zi.";
 "notifications.kind.achievement.body"       = "Ai încheiat ziua ca %@.";

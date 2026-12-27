@@ -598,6 +598,11 @@
 "notifications.kind.progress.body"          = "Jedes Ziel zählt für deinen nächsten Erfolg.";
 "notifications.kind.progress.footer"        = "Regelmäßige Erinnerungen, die zeigen, wie viel noch für die nächste Stufe fehlt.";
 
+"notifications.kind.dayEnding.title" = "Tagesende";
+"notifications.kind.dayEnding.description" = "Erinnert dich um 22 Uhr daran, Fehlendes einzutragen.";
+"notifications.kind.dayEnding.alertTitle" = "Der Tag ist fast vorbei";
+"notifications.kind.dayEnding.body" = "Etwas vergessen? Trag es jetzt ein.";
+
 "notifications.kind.achievement.title"      = "Tageserfolg";
 "notifications.kind.achievement.description" = "Informiert um Mitternacht über den erreichten Erfolg des Tages.";
 "notifications.kind.achievement.body"       = "Du hast den Tag als %@ abgeschlossen.";

@@ -623,6 +623,11 @@
 "notifications.kind.progress.body"          = "Każdy cel przybliża Cię do kolejnego osiągnięcia.";
 "notifications.kind.progress.footer"        = "Okresowe przypomnienia pokazujące, ile brakuje Ci dziś do kolejnego poziomu.";
 
+"notifications.kind.dayEnding.title" = "Koniec dnia";
+"notifications.kind.dayEnding.description" = "Przypomina o 22:00 o uzupełnieniu brakujących wpisów.";
+"notifications.kind.dayEnding.alertTitle" = "Dzień dobiega końca";
+"notifications.kind.dayEnding.body" = "Czegoś brakuje? Uzupełnij teraz.";
+
 "notifications.kind.achievement.title"      = "Dzienne osiągnięcie";
 "notifications.kind.achievement.description" = "Powiadamia o północy o odblokowanym osiągnięciu dnia.";
 "notifications.kind.achievement.body"       = "Kończysz dzień jako %@.";

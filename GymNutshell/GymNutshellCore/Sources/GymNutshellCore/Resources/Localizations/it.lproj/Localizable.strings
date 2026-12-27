@@ -617,6 +617,11 @@
 "notifications.kind.progress.body"          = "Ogni obiettivo conta per il tuo prossimo traguardo.";
 "notifications.kind.progress.footer"        = "Promemoria periodici che mostrano quanto manca per salire di livello oggi.";
 
+"notifications.kind.dayEnding.title" = "Fine giornata";
+"notifications.kind.dayEnding.description" = "Ti ricorda alle 22 di segnare ciò che manca.";
+"notifications.kind.dayEnding.alertTitle" = "La giornata sta finendo";
+"notifications.kind.dayEnding.body" = "Hai dimenticato di segnare qualcosa? Fallo ora.";
+
 "notifications.kind.achievement.title"      = "Traguardo del giorno";
 "notifications.kind.achievement.description" = "Notifica, a mezzanotte, il traguardo sbloccato per la giornata.";
 "notifications.kind.achievement.body"       = "Hai concluso la giornata come %@.";

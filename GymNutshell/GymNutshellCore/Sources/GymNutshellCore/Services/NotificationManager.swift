@@ -101,7 +101,8 @@ public final class NotificationManager: NSObject, UNUserNotificationCenterDelega
               let route = NotificationRoute(rawValue: routeRaw) else { return }
         // Evento puros (achievement, streakBonus, appleHealth, backup) são gravados no ponto de
         // disparo, não precisam de segunda gravação aqui.
-        if let kind = NotificationKind(rawValue: kindIdRaw), !kind.isIntervalBased { return }
+        // O aviso das 22h é agendado com antecedência, então entra aqui como os de intervalo.
+        if let kind = NotificationKind(rawValue: kindIdRaw), !kind.isIntervalBased, kind != .dayEnding { return }
         loggedNotificationIdentifiers.insert(request.identifier)
         let title = request.content.title
         let body  = request.content.body
@@ -160,6 +161,7 @@ public final class NotificationManager: NSObject, UNUserNotificationCenterDelega
 
     public func applyDefaultEnabledKinds() {
         NotificationPreferences.setEnabled(true, for: .progress)
+        NotificationPreferences.setEnabled(true, for: .dayEnding)
         NotificationPreferences.setEnabled(true, for: .achievement)
         NotificationPreferences.setEnabled(true, for: .streakBonus)
         NotificationPreferences.setEnabled(false, for: .appleHealth)
@@ -174,6 +176,10 @@ public final class NotificationManager: NSObject, UNUserNotificationCenterDelega
     // MARK: - Agendamento baseado em intervalo
 
     public func reschedule(kind: NotificationKind, currentIntake: Int? = nil, goal: Int? = nil) {
+        if kind == .dayEnding {
+            Task { @MainActor in self.rescheduleDayEndingReminder(force: true) }
+            return
+        }
         guard kind.isIntervalBased else { return }
 
         // Creatina é check-in: avisa por horário, não por intervalo.
@@ -257,7 +263,10 @@ public final class NotificationManager: NSObject, UNUserNotificationCenterDelega
             for goal in CustomTrackingGoalsStore.load() {
                 rescheduleCustom(goal: goal, currentIntake: nil)
             }
-            await MainActor.run { rescheduleSupplementReminders(force: true) }
+            await MainActor.run {
+                rescheduleSupplementReminders(force: true)
+                rescheduleDayEndingReminder(force: true)
+            }
         }
     }
 
@@ -295,6 +304,7 @@ public final class NotificationManager: NSObject, UNUserNotificationCenterDelega
                 try? await Task.sleep(for: .milliseconds(600))
                 guard !Task.isCancelled else { return }
                 self.rescheduleSupplementReminders()
+                self.rescheduleDayEndingReminder()
             }
         }
     }
@@ -357,6 +367,56 @@ public final class NotificationManager: NSObject, UNUserNotificationCenterDelega
             return NotificationSound(rawValue: raw) ?? .default
         }
         return sounds.contains(.default) ? .default : nil
+    }
+
+    // MARK: - Aviso das 22h (o dia está acabando)
+
+    @MainActor private var lastDayEndingSignature: String?
+    @MainActor private var dayEndingTask: Task<Void, Never>?
+
+    /// Reagenda o aviso das 22h dos próximos dias. Hoje fica de fora se o dia já está em 100%.
+    /// Só mexe nos pendentes quando o plano muda, a não ser com `force`.
+    @MainActor
+    public func rescheduleDayEndingReminder(force: Bool = false) {
+        let plan = NotificationPreferences.isEnabled(.dayEnding)
+            ? DayEndingReminderPlanner.plan(todayComplete: TodayProgress.isComplete())
+            : []
+        let sound = NotificationPreferences.sound(for: .dayEnding)
+        let signature = (plan.map(\.identifier) + [sound.rawValue]).joined(separator: "|")
+        guard force || signature != lastDayEndingSignature else { return }
+        lastDayEndingSignature = signature
+
+        // Em fila, igual aos suplementos: um reagendamento não atropela o outro.
+        let previous = dayEndingTask
+        dayEndingTask = Task {
+            await previous?.value
+            await self.applyDayEndingPlan(plan, sound: sound)
+        }
+    }
+
+    private func applyDayEndingPlan(_ plan: [PlannedDayEndingReminder], sound: NotificationSound) async {
+        let planned = Set(plan.map(\.identifier))
+        let stale = DayEndingReminderPlanner.possibleIdentifiers().filter { !planned.contains($0) }
+        center.removePendingNotificationRequests(withIdentifiers: stale)
+
+        let status = await authorizationStatus()
+        guard status == .authorized || status == .provisional else { return }
+
+        let calendar = Calendar.current
+        for item in plan {
+            let content = UNMutableNotificationContent()
+            content.title = String(localized: "notifications.kind.dayEnding.alertTitle", bundle: .gymNutshellCore)
+            content.body = String(localized: "notifications.kind.dayEnding.body", bundle: .gymNutshellCore)
+            content.sound = sound.systemSound
+            content.userInfo = [
+                "route": NotificationRoute.today.rawValue,
+                "kindId": NotificationKind.dayEnding.rawValue
+            ]
+            let components = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: item.fireDate)
+            let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: false)
+            // Mesmo identifier por dia: adicionar de novo substitui o pendente.
+            try? await center.add(UNNotificationRequest(identifier: item.identifier, content: content, trigger: trigger))
+        }
     }
 
     // MARK: - Eventos

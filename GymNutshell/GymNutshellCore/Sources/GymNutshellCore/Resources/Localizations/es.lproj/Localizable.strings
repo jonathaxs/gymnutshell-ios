@@ -621,6 +621,11 @@
 "notifications.kind.progress.body"          = "Cada meta cuenta para tu próximo logro.";
 "notifications.kind.progress.footer"        = "Recordatorios periódicos que muestran cuánto falta para subir de nivel hoy.";
 
+"notifications.kind.dayEnding.title" = "Fin del día";
+"notifications.kind.dayEnding.description" = "Te recuerda a las 22:00 registrar lo que falta.";
+"notifications.kind.dayEnding.alertTitle" = "El día está por terminar";
+"notifications.kind.dayEnding.body" = "¿Olvidaste registrar algo? Hazlo ahora.";
+
 "notifications.kind.achievement.title"      = "Logro diario";
 "notifications.kind.achievement.description" = "Notifica, a medianoche, el logro desbloqueado en el día.";
 "notifications.kind.achievement.body"       = "Terminaste el día como %@.";

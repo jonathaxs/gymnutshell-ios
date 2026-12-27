@@ -592,6 +592,11 @@
 "notifications.kind.progress.body"          = "목표를 달성할 때마다 다음 업적에 가까워져요.";
 "notifications.kind.progress.footer"        = "오늘 다음 레벨에 도달하기까지 얼마나 남았는지 정기적으로 알려줘요.";
 
+"notifications.kind.dayEnding.title" = "하루 마무리";
+"notifications.kind.dayEnding.description" = "밤 10시에 빠뜨린 기록이 없는지 알려줘요.";
+"notifications.kind.dayEnding.alertTitle" = "하루가 곧 끝나요";
+"notifications.kind.dayEnding.body" = "깜빡한 기록이 있나요? 지금 기록하세요.";
+
 "notifications.kind.achievement.title"      = "오늘의 업적";
 "notifications.kind.achievement.description" = "자정에 오늘 잠금 해제된 업적을 알려줘요.";
 "notifications.kind.achievement.body"       = "오늘 하루를 %@ 등급으로 마무리했어요.";

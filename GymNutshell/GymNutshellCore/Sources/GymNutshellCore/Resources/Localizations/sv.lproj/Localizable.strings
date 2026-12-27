@@ -590,6 +590,11 @@
 "notifications.kind.progress.body"          = "Varje mål räknas mot din nästa prestation.";
 "notifications.kind.progress.footer"        = "Regelbundna påminnelser som visar hur mycket som är kvar till nästa nivå idag.";
 
+"notifications.kind.dayEnding.title" = "Dagens slut";
+"notifications.kind.dayEnding.description" = "Påminner dig kl. 22 om att registrera det som saknas.";
+"notifications.kind.dayEnding.alertTitle" = "Dagen är snart slut";
+"notifications.kind.dayEnding.body" = "Har du glömt att registrera något? Gör det nu.";
+
 "notifications.kind.achievement.title"      = "Dagens prestation";
 "notifications.kind.achievement.description" = "Visar vid midnatt vilken prestation du låste upp under dagen.";
 "notifications.kind.achievement.body"       = "Du avslutade dagen som %@.";

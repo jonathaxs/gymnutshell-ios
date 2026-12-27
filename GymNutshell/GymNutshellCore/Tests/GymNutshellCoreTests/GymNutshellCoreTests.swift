@@ -409,6 +409,53 @@ private let noite = ReminderTime(hour: 22, minute: 30)
     #expect(ReminderTime(storageString: "25:00") == nil)
 }
 
+// MARK: - Aviso das 22h
+
+@Test func avisoDas22hCobreSeteDias() {
+    let plano = DayEndingReminderPlanner.plan(now: dataFixa(1, 10, 0), todayComplete: false)
+    #expect(plano.map(\.fireDate) == (1...7).map { dataFixa($0, 22, 0) })
+    #expect(Set(plano.map(\.identifier)).count == 7)
+}
+
+@Test func avisoDas22hPulaHojeComODiaCompleto() {
+    let plano = DayEndingReminderPlanner.plan(now: dataFixa(1, 10, 0), todayComplete: true)
+    #expect(plano.first?.fireDate == dataFixa(2, 22, 0))
+    #expect(plano.count == 6)
+}
+
+@Test func avisoDas22hPulaHojeDepoisDoHorario() {
+    let plano = DayEndingReminderPlanner.plan(now: dataFixa(1, 22, 0), todayComplete: false)
+    #expect(plano.first?.fireDate == dataFixa(2, 22, 0))
+}
+
+@Test func avisoDas22hLimpaODiaQueSaiuDoPlano() {
+    let agora = dataFixa(1, 10, 0)
+    let plano = Set(DayEndingReminderPlanner.plan(now: agora, todayComplete: true).map(\.identifier))
+    let sobra = DayEndingReminderPlanner.possibleIdentifiers(now: agora).filter { !plano.contains($0) }
+    #expect(sobra.count == 1)
+}
+
+@Test func avisoDas22hVemLigadoSoEle() {
+    #expect(NotificationKind.allCases.filter(\.isEnabledByDefault) == [.dayEnding])
+}
+
+@Test func diaCompletoSoComTodasAsMetasDeHoje() {
+    let suite = "test.dayEnding.\(UUID().uuidString)"
+    let defaults = UserDefaults(suiteName: suite)!
+    defer { defaults.removePersistentDomain(forName: suite) }
+    let agora = dataFixa(1, 10, 0)
+    for chave in ["workoutIntake", "cardioIntake", "sleepHours", "waterIntake", "proteinIntake",
+                  "carbIntake", "goodFatIntake", "fiberIntake", "creatineIntake"] {
+        defaults.set(1_000_000, forKey: chave)
+    }
+    defaults.set(AppDateFormatters.dayKey.string(from: agora), forKey: "lastFinishedDate")
+    #expect(TodayProgress.isComplete(now: agora, defaults: defaults))
+    // App ainda não abriu no dia seguinte: os valores salvos são de ontem.
+    #expect(!TodayProgress.isComplete(now: dataFixa(2, 10, 0), defaults: defaults))
+    defaults.set(0, forKey: "waterIntake")
+    #expect(!TodayProgress.isComplete(now: agora, defaults: defaults))
+}
+
 // MARK: - Bônus de sequência e pontos
 
 private func bonusDay(_ y: Int, _ m: Int, _ d: Int) -> Date {

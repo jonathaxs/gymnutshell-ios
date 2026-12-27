@@ -592,6 +592,11 @@
 "notifications.kind.progress.body"          = "Her hedef, bir sonraki başarın için önemli.";
 "notifications.kind.progress.footer"        = "Bugün seviye atlamak için ne kadar kaldığını gösteren periyodik hatırlatıcılar.";
 
+"notifications.kind.dayEnding.title" = "Gün sonu";
+"notifications.kind.dayEnding.description" = "Saat 22.00'de eksik kalanları kaydetmeni hatırlatır.";
+"notifications.kind.dayEnding.alertTitle" = "Gün bitmek üzere";
+"notifications.kind.dayEnding.body" = "Kaydetmeyi unuttuğun bir şey mi var? Şimdi kaydet.";
+
 "notifications.kind.achievement.title"      = "Günlük başarı";
 "notifications.kind.achievement.description" = "Gece yarısı, gün boyunca açılan başarıyı bildirir.";
 "notifications.kind.achievement.body"       = "Günü %@ olarak tamamladın.";

@@ -593,6 +593,11 @@
 "notifications.kind.progress.body"          = "Elk doel telt mee voor je volgende prestatie.";
 "notifications.kind.progress.footer"        = "Periodieke herinneringen die laten zien hoeveel je vandaag nog nodig hebt voor het volgende niveau.";
 
+"notifications.kind.dayEnding.title" = "Einde van de dag";
+"notifications.kind.dayEnding.description" = "Herinnert je om 22.00 uur om in te vullen wat nog ontbreekt.";
+"notifications.kind.dayEnding.alertTitle" = "De dag is bijna voorbij";
+"notifications.kind.dayEnding.body" = "Iets vergeten in te vullen? Doe het nu.";
+
 "notifications.kind.achievement.title"      = "Dagprestatie";
 "notifications.kind.achievement.description" = "Meldt om middernacht welke prestatie je die dag hebt behaald.";
 "notifications.kind.achievement.body"       = "Je sloot de dag af als %@.";

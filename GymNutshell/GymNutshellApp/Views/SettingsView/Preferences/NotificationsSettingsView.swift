@@ -67,6 +67,7 @@ struct NotificationsSettingsView: View {
             // MARK: Sistema
             Section {
                 NotificationRow(kind: .progress)
+                NotificationRow(kind: .dayEnding)
                 NotificationRow(kind: .achievement)
                 NotificationRow(kind: .streakBonus)
                 NotificationRow(kind: .appleHealth)
@@ -140,7 +141,7 @@ struct NotificationRow: View {
     init(kind: NotificationKind) {
         self.kind = kind
         self._isEnabled = AppStorage(
-            wrappedValue: false,
+            wrappedValue: kind.isEnabledByDefault,
             "notifications.enabled.\(kind.rawValue)"
         )
         self._timesData = AppStorage("notifications.times.\(kind.rawValue)")

@@ -138,6 +138,7 @@ struct GymNutshellApp: App {
                 sendWatchStats()
                 updateWidgetSnapshot()
             } else if phase == .background {
+                NotificationManager.shared.rescheduleDayEndingReminder()
                 WatchConnectivityManager.shared.sendSnapshot()
                 sendWatchStats()
                 updateWidgetSnapshot()

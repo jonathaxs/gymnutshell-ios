@@ -640,6 +640,11 @@
 "notifications.kind.progress.body"          = "Cada meta conta para a tua próxima conquista.";
 "notifications.kind.progress.footer"        = "Lembretes periódicos que mostram quanto falta para subires de nível hoje.";
 
+"notifications.kind.dayEnding.title" = "Fim do dia";
+"notifications.kind.dayEnding.description" = "Lembra, às 22h, de registar o que faltou.";
+"notifications.kind.dayEnding.alertTitle" = "O dia está a acabar";
+"notifications.kind.dayEnding.body" = "Esqueceste-te de registar algo? Regista agora.";
+
 "notifications.kind.achievement.title"      = "Conquista do dia";
 "notifications.kind.achievement.description" = "Notifica, à meia-noite, a conquista desbloqueada no dia.";
 "notifications.kind.achievement.body"       = "Terminaste o dia como %@.";

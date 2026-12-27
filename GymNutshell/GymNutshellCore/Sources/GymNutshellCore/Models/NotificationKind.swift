@@ -43,6 +43,7 @@ public enum NotificationKind: String, CaseIterable, Identifiable, Sendable {
 
     // MARK: Sistema
     case progress
+    case dayEnding
     case achievement
     case streakBonus
     case appleHealth
@@ -68,10 +69,14 @@ public enum NotificationKind: String, CaseIterable, Identifiable, Sendable {
         case .progress, .sleep, .water, .protein, .carbs, .goodFat, .fiber,
              .workout, .cardio, .creatine:
             return true
-        case .achievement, .streakBonus, .appleHealth, .backup:
+        case .dayEnding, .achievement, .streakBonus, .appleHealth, .backup:
             return false
         }
     }
+
+    /// Valor usado enquanto o usuário nunca mexeu no toggle. O aviso das 22h já vem ligado,
+    /// inclusive pra quem atualizou de uma versão sem ele.
+    public var isEnabledByDefault: Bool { self == .dayEnding }
 
     /// True quando a notificação é baseada em intervalo (agendamento periódico no dia).
     public var isIntervalBased: Bool { isEditable }
@@ -114,6 +119,7 @@ public enum NotificationKind: String, CaseIterable, Identifiable, Sendable {
     public var systemIcon: String? {
         switch self {
         case .progress:    return "circle.dotted"
+        case .dayEnding:   return "moon.stars.fill"
         case .achievement: return "trophy.fill"
         case .streakBonus: return "calendar.badge.checkmark"
         case .appleHealth: return "heart.fill"
@@ -181,7 +187,8 @@ public enum NotificationPreferences {
     // MARK: Kind fixo
 
     public static func isEnabled(_ kind: NotificationKind) -> Bool {
-        UserDefaults.standard.bool(forKey: "notifications.enabled.\(kind.rawValue)")
+        UserDefaults.standard.object(forKey: "notifications.enabled.\(kind.rawValue)") as? Bool
+            ?? kind.isEnabledByDefault
     }
 
     public static func setEnabled(_ enabled: Bool, for kind: NotificationKind) {

@@ -589,6 +589,11 @@
 "notifications.kind.progress.body"          = "Every goal counts towards your next achievement.";
 "notifications.kind.progress.footer"        = "Periodic reminders showing how much is left to level up today.";
 
+"notifications.kind.dayEnding.title" = "End of day";
+"notifications.kind.dayEnding.description" = "Reminds you at 10 pm to log anything you missed.";
+"notifications.kind.dayEnding.alertTitle" = "The day is almost over";
+"notifications.kind.dayEnding.body" = "Forgot to log something? Do it now.";
+
 "notifications.kind.achievement.title"      = "Daily achievement";
 "notifications.kind.achievement.description" = "Notifies, at midnight, the achievement unlocked for the day.";
 "notifications.kind.achievement.body"       = "You finished the day as %@.";

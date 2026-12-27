@@ -590,6 +590,11 @@
 "notifications.kind.progress.body"          = "每完成一个目标，都离下一个成就更近一步。";
 "notifications.kind.progress.footer"        = "定期发送提醒，显示今天升级还需多少进度。";
 
+"notifications.kind.dayEnding.title" = "一天结束";
+"notifications.kind.dayEnding.description" = "晚上 10 点提醒你补上遗漏的记录。";
+"notifications.kind.dayEnding.alertTitle" = "今天快结束了";
+"notifications.kind.dayEnding.body" = "有忘记记录的吗？现在就记上吧。";
+
 "notifications.kind.achievement.title"      = "每日成就";
 "notifications.kind.achievement.description" = "在午夜通知当天解锁的成就。";
 "notifications.kind.achievement.body"       = "你今天达成了“%@”。";

@@ -590,6 +590,11 @@
 "notifications.kind.progress.body"          = "Hvert mål tæller mod din næste præstation.";
 "notifications.kind.progress.footer"        = "Regelmæssige påmindelser, der viser, hvor meget du mangler for at stige i niveau i dag.";
 
+"notifications.kind.dayEnding.title" = "Dagens afslutning";
+"notifications.kind.dayEnding.description" = "Minder dig kl. 22 om at registrere det, du mangler.";
+"notifications.kind.dayEnding.alertTitle" = "Dagen er næsten slut";
+"notifications.kind.dayEnding.body" = "Har du glemt at registrere noget? Gør det nu.";
+
 "notifications.kind.achievement.title"      = "Daglig præstation";
 "notifications.kind.achievement.description" = "Giver besked ved midnat om dagens opnåede præstation.";
 "notifications.kind.achievement.body"       = "Du sluttede dagen som %@.";
