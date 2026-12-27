@@ -111,6 +111,12 @@
 "achievements.weekday.footer" = "Scorul tău mediu în fiecare zi a săptămânii, calculat din toate zilele înregistrate.";
 "achievements.empty.title" = "Nicio realizare încă";
 "achievements.empty.description" = "La sfârșitul zilei, îți vei debloca realizarea aici.";
+"achievements.empty.past.title" = "Nicio realizare în această zi";
+"achievements.empty.past.description" = "Ai uitat să notezi? Încă mai e timp.";
+"achievements.empty.past.add" = "Adaugă acum";
+"achievements.empty.expired.description" = "Poți edita doar ultimele %d de zile.";
+"achievements.empty.future.title" = "Ziua aceasta nu a sosit încă";
+"achievements.empty.future.description" = "Ușurel! Nici creatina nu grăbește calendarul.";
 
 "achievements.daily.row.description" = "Ai îndeplinit %d%% din obiectivele zilnice.";
 

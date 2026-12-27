@@ -104,6 +104,12 @@
 "achievements.weekday.footer" = "Dit gennemsnit på hver ugedag på tværs af alle registrerede dage.";
 "achievements.empty.title" = "Ingen præstationer endnu";
 "achievements.empty.description" = "Sidst på dagen låser du op for din præstation her.";
+"achievements.empty.past.title" = "Ingen præstation denne dag";
+"achievements.empty.past.description" = "Glemte du at registrere? Du kan stadig nå det.";
+"achievements.empty.past.add" = "Tilføj nu";
+"achievements.empty.expired.description" = "Du kan kun redigere de seneste %d dage.";
+"achievements.empty.future.title" = "Denne dag er ikke kommet endnu";
+"achievements.empty.future.description" = "Rolig nu! Selv kreatin får ikke kalenderen til at gå hurtigere.";
 
 "achievements.daily.row.description" = "Fuldførte %d%% af dagens mål.";
 

@@ -122,6 +122,12 @@
 "achievements.weekday.footer" = "La media della tua percentuale in ogni giorno della settimana, su tutti i giorni registrati.";
 "achievements.empty.title" = "Ancora nessun traguardo";
 "achievements.empty.description" = "A fine giornata sbloccherai qui il tuo traguardo.";
+"achievements.empty.past.title" = "Nessun traguardo in questo giorno";
+"achievements.empty.past.description" = "Hai dimenticato di segnarlo? Sei ancora in tempo.";
+"achievements.empty.past.add" = "Aggiungi ora";
+"achievements.empty.expired.description" = "Puoi modificare solo gli ultimi %d giorni.";
+"achievements.empty.future.title" = "Questo giorno non è ancora arrivato";
+"achievements.empty.future.description" = "Calma! Nemmeno la creatina accelera il calendario.";
 
 "achievements.daily.row.description" = "Completato il %d%% degli obiettivi giornalieri.";
 

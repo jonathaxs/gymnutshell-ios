@@ -105,6 +105,12 @@
 "achievements.weekday.footer" = "Je gemiddelde score op elke dag van de week, over alle bijgehouden dagen.";
 "achievements.empty.title" = "Nog geen prestaties";
 "achievements.empty.description" = "Aan het einde van de dag ontgrendel je hier je prestatie.";
+"achievements.empty.past.title" = "Geen prestatie op deze dag";
+"achievements.empty.past.description" = "Vergeten in te vullen? Het kan nog.";
+"achievements.empty.past.add" = "Nu toevoegen";
+"achievements.empty.expired.description" = "Je kunt alleen de laatste %d dagen bewerken.";
+"achievements.empty.future.title" = "Deze dag is er nog niet";
+"achievements.empty.future.description" = "Rustig aan! Zelfs creatine maakt de kalender niet sneller.";
 
 "achievements.daily.row.description" = "%d%% van de dagdoelen voltooid.";
 

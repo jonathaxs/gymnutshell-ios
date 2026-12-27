@@ -104,6 +104,12 @@
 "achievements.weekday.footer" = "基于所有已记录天数计算的每周各天平均得分。";
 "achievements.empty.title" = "暂无成就";
 "achievements.empty.description" = "每天结束时，你解锁的成就将显示在这里。";
+"achievements.empty.past.title" = "这一天没有成就";
+"achievements.empty.past.description" = "忘记记录了吗？现在补上还来得及。";
+"achievements.empty.past.add" = "立即添加";
+"achievements.empty.expired.description" = "只能编辑最近 %d 天。";
+"achievements.empty.future.title" = "这一天还没到";
+"achievements.empty.future.description" = "别急！肌酸也没法让日历走得更快。";
 
 "achievements.daily.row.description" = "已完成 %d%% 的每日目标。";
 

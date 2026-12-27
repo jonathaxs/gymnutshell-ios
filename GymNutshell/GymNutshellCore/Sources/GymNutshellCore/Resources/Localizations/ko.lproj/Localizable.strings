@@ -104,6 +104,12 @@
 "achievements.weekday.footer" = "기록된 모든 날을 기준으로 계산한 요일별 평균 달성률이에요.";
 "achievements.empty.title" = "아직 달성한 업적이 없어요";
 "achievements.empty.description" = "하루가 끝나면 이곳에 오늘의 업적이 잠금 해제돼요.";
+"achievements.empty.past.title" = "이날은 달성한 업적이 없어요";
+"achievements.empty.past.description" = "기록을 깜빡했나요? 아직 늦지 않았어요.";
+"achievements.empty.past.add" = "지금 추가";
+"achievements.empty.expired.description" = "최근 %d일만 수정할 수 있어요.";
+"achievements.empty.future.title" = "아직 오지 않은 날이에요";
+"achievements.empty.future.description" = "진정하세요! 크레아틴도 달력을 빨리 넘기진 못해요.";
 
 "achievements.daily.row.description" = "일일 목표의 %d%%를 달성했어요.";
 

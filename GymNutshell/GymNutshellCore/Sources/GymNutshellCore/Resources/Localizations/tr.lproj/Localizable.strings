@@ -104,6 +104,12 @@
 "achievements.weekday.footer" = "Kaydedilen tüm günler genelinde haftanın her günü için ortalama yüzdelik puanın.";
 "achievements.empty.title" = "Henüz başarı yok";
 "achievements.empty.description" = "Günün sonunda başarın burada açılacak.";
+"achievements.empty.past.title" = "Bu günde başarı yok";
+"achievements.empty.past.description" = "Kaydetmeyi mi unuttun? Hâlâ vaktin var.";
+"achievements.empty.past.add" = "Şimdi ekle";
+"achievements.empty.expired.description" = "Yalnızca son %d günü düzenleyebilirsin.";
+"achievements.empty.future.title" = "Bu gün henüz gelmedi";
+"achievements.empty.future.description" = "Sakin ol! Kreatin bile takvimi hızlandıramaz.";
 
 "achievements.daily.row.description" = "Günlük hedeflerin %%%d kadarı tamamlandı.";
 

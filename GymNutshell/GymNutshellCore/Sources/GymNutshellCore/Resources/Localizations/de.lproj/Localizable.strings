@@ -105,6 +105,12 @@
 "achievements.weekday.footer" = "Dein durchschnittlicher Prozentsatz an jedem Wochentag über alle erfassten Tage.";
 "achievements.empty.title" = "Noch keine Erfolge";
 "achievements.empty.description" = "Am Ende des Tages schaltest du hier deinen Erfolg frei.";
+"achievements.empty.past.title" = "Kein Erfolg an diesem Tag";
+"achievements.empty.past.description" = "Eintrag vergessen? Noch ist Zeit.";
+"achievements.empty.past.add" = "Jetzt hinzufügen";
+"achievements.empty.expired.description" = "Du kannst nur die letzten %d Tage bearbeiten.";
+"achievements.empty.future.title" = "Dieser Tag ist noch nicht da";
+"achievements.empty.future.description" = "Ruhig Blut! Nicht mal Kreatin macht den Kalender schneller.";
 
 "achievements.daily.row.description" = "%d%% der Tagesziele erreicht.";
 

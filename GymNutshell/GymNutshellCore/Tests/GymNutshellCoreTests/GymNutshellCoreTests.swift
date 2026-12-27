@@ -665,3 +665,28 @@ private func historico(_ count: Int, _ cal: Calendar, percent: (Int, Date) -> In
     #expect(DayInsightBuilder.topFactors(weights: w, z: z, towardsWeak: true) == [.weekday, .sleep])
     #expect(DayInsightBuilder.topFactors(weights: w, z: z, towardsWeak: false).isEmpty)
 }
+
+// MARK: - Situação do dia no calendário
+
+@Test func situacaoDoDiaNoCalendario() throws {
+    let calendar = Calendar.current
+    let now = try #require(calendar.date(from: DateComponents(year: 2026, month: 12, day: 26, hour: 21)))
+    func status(daysFromNow days: Int) throws -> CalendarDayStatus {
+        let date = try #require(calendar.date(byAdding: .day, value: days, to: now))
+        return CalendarDayStatus(date: date, now: now, calendar: calendar)
+    }
+    #expect(try status(daysFromNow: 0) == .today)
+    #expect(try status(daysFromNow: 1) == .future)
+    #expect(try status(daysFromNow: -1) == .editable)
+    #expect(try status(daysFromNow: -30) == .editable)
+    #expect(try status(daysFromNow: -31) == .expired)
+}
+
+@Test func situacaoDoDiaIgnoraAHora() throws {
+    let calendar = Calendar.current
+    // Ontem 23h59 com agora 0h01: passou 2 minutos, mas já é outro dia.
+    let yesterday = try #require(calendar.date(from: DateComponents(year: 2026, month: 12, day: 25, hour: 23, minute: 59)))
+    let now = try #require(calendar.date(from: DateComponents(year: 2026, month: 12, day: 26, hour: 0, minute: 1)))
+    #expect(CalendarDayStatus(date: yesterday, now: now, calendar: calendar) == .editable)
+    #expect(CalendarDayStatus(date: now, now: yesterday, calendar: calendar) == .future)
+}

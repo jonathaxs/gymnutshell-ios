@@ -33,7 +33,7 @@ struct AboutView: View {
     /// Páginas da seção Detalhes, na ordem da lista.
     private static let detailPages: [SettingsPage] = [.tier, .bonus, .ring, .dayInsight]
 
-    private static let feedbackURL = URL(string: "mailto:jonathaxs@icloud.com")!
+    private static let feedbackURL = URL(string: "mailto:contato@jonathasmotta.com")!
     private static let iconTapGoal = 10
     private static let iconTapWindow: TimeInterval = 2
 

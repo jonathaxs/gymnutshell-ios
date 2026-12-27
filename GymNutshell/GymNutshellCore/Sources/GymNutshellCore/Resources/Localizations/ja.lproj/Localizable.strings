@@ -104,6 +104,12 @@
 "achievements.weekday.footer" = "記録されたすべての日から算出した、曜日ごとの平均達成率です。";
 "achievements.empty.title" = "まだ成果がありません";
 "achievements.empty.description" = "1日の終わりに、ここで成果がアンロックされます。";
+"achievements.empty.past.title" = "この日の成果はありません";
+"achievements.empty.past.description" = "記録し忘れましたか？まだ間に合います。";
+"achievements.empty.past.add" = "今すぐ追加";
+"achievements.empty.expired.description" = "編集できるのは過去%d日間だけです。";
+"achievements.empty.future.title" = "この日はまだ来ていません";
+"achievements.empty.future.description" = "落ち着いて！クレアチンでもカレンダーは速く進みません。";
 
 "achievements.daily.row.description" = "毎日の目標の%d%%を達成しました。";
 

@@ -140,6 +140,12 @@
 "achievements.weekday.footer" = "Média da tua percentagem em cada dia da semana, com todos os dias registados.";
 "achievements.empty.title" = "Nenhuma conquista ainda.";
 "achievements.empty.description" = "No fim do dia vais desbloquear a tua conquista aqui.";
+"achievements.empty.past.title" = "Nenhuma conquista neste dia.";
+"achievements.empty.past.description" = "Esqueceste-te de marcar? Ainda vais a tempo.";
+"achievements.empty.past.add" = "Adicionar agora";
+"achievements.empty.expired.description" = "Só podes editar os últimos %d dias.";
+"achievements.empty.future.title" = "Este dia ainda não chegou.";
+"achievements.empty.future.description" = "Calma! Nem a creatina acelera o calendário.";
 
 "achievements.daily.row.description" = "Concluíste %d%% das metas diárias.";
 

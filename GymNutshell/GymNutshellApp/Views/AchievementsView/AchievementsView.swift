@@ -71,10 +71,6 @@ struct AchievementsView: View {
     @State private var selectedDate: Date = Date()
     @State private var visibleMonthDate: Date = Date()
 
-    // Define por quanto tempo um registro permanece editável após ser criado (30 dias, um mês).
-    private static let editWindowDays: Int = 30
-    private static let editWindow: TimeInterval = TimeInterval(Self.editWindowDays * 24 * 60 * 60)
-
     // MARK: - Lista de histórico
 
     /// Registros visíveis, do mais recente pro mais antigo.
@@ -181,9 +177,20 @@ struct AchievementsView: View {
 
     // Um registro só pode ser editado dentro da janela de edição configurada (30 dias).
     private func canEdit(_ record: DailyRecord) -> Bool {
-        let now = Date()
-        let interval = now.timeIntervalSince(record.date)
-        return interval >= 0 && interval <= Self.editWindow
+        CalendarDayStatus(date: record.date).canEdit
+    }
+
+    /// Abre a edição de um dia sem registro. O registro só é salvo se o usuário confirmar.
+    private func addRecord(on date: Date) {
+        let tier = DailyAchievement.level1
+        activeSheet = .edit(DailyRecord(
+            date: Calendar.current.startOfDay(for: date),
+            water: 0, protein: 0, carbs: 0, goodFat: 0, fiber: 0, sleep: 0,
+            percent: 0,
+            achievementTitle: selectedTheme.name(for: tier, sex: sex),
+            achievementEmoji: selectedTheme.emoji(for: tier),
+            points: tier.points
+        ))
     }
 
     private func dailyAchievement(for record: DailyRecord) -> DailyAchievement {
@@ -275,8 +282,7 @@ struct AchievementsView: View {
                                 List {
                                     if visibleItems.isEmpty {
                                         Section {
-                                            AchievementsEmptyState(accentColor: accentColor)
-                                                .listRowBackground(Color.clear)
+                                            emptyState
                                         }
                                     } else {
                                         // Section header invisível só pra forçar o mesmo
@@ -301,8 +307,7 @@ struct AchievementsView: View {
 
                                 if visibleItems.isEmpty {
                                     Section {
-                                        AchievementsEmptyState(accentColor: accentColor)
-                                            .listRowBackground(Color.clear)
+                                        emptyState
                                     }
                                 } else {
                                     historySection
@@ -379,6 +384,17 @@ struct AchievementsView: View {
         }
     }
 
+    /// Mensagem de quando não há nada pra mostrar: no calendário depende do dia escolhido.
+    private var emptyState: some View {
+        AchievementsEmptyState(
+            accentColor: accentColor,
+            status: filterMode == .day ? CalendarDayStatus(date: selectedDate) : .today,
+            onAdd: { addRecord(on: selectedDate) }
+        )
+        .listRowBackground(Color.clear)
+        .listRowInsets(EdgeInsets())
+    }
+
     /// List do iPhone em retrato (calendário + dia escolhido, ou todos os dias).
     private var narrowList: some View {
         List {
@@ -387,9 +403,10 @@ struct AchievementsView: View {
 
             if visibleItems.isEmpty {
                 Section {
-                    AchievementsEmptyState(accentColor: accentColor)
-                        .listRowBackground(Color.clear)
+                    emptyState
                 }
+                // Mais perto do calendário, pra caber na sheet baixa do iPad.
+                .listSectionSpacing(12)
             } else {
                 historySection
             }

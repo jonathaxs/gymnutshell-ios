@@ -104,6 +104,12 @@
 "achievements.weekday.footer" = "Ditt genomsnittliga resultat för varje veckodag, över alla registrerade dagar.";
 "achievements.empty.title" = "Inga prestationer än";
 "achievements.empty.description" = "I slutet av dagen låser du upp din prestation här.";
+"achievements.empty.past.title" = "Ingen prestation den här dagen";
+"achievements.empty.past.description" = "Glömde du att registrera? Du hinner fortfarande.";
+"achievements.empty.past.add" = "Lägg till nu";
+"achievements.empty.expired.description" = "Du kan bara redigera de senaste %d dagarna.";
+"achievements.empty.future.title" = "Den här dagen har inte kommit än";
+"achievements.empty.future.description" = "Lugn! Inte ens kreatin får kalendern att gå fortare.";
 
 "achievements.daily.row.description" = "Klarade %d%% av dagens mål.";
 

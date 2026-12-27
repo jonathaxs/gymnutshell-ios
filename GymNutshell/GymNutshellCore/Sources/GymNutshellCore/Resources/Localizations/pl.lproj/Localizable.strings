@@ -126,6 +126,12 @@
 "achievements.weekday.footer" = "Twoja średnia wyników w poszczególne dni tygodnia ze wszystkich zapisanych dni.";
 "achievements.empty.title" = "Brak osiągnięć";
 "achievements.empty.description" = "Na koniec dnia odblokujesz tutaj swoje osiągnięcie.";
+"achievements.empty.past.title" = "Brak osiągnięcia tego dnia";
+"achievements.empty.past.description" = "Brak wpisu? Jeszcze zdążysz go dodać.";
+"achievements.empty.past.add" = "Dodaj teraz";
+"achievements.empty.expired.description" = "Możesz edytować tylko ostatnie %d dni.";
+"achievements.empty.future.title" = "Ten dzień jeszcze nie nadszedł";
+"achievements.empty.future.description" = "Spokojnie! Nawet kreatyna nie przyspieszy kalendarza.";
 
 "achievements.daily.row.description" = "Ukończono %d%% dziennych celów.";
 

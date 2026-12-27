@@ -20,6 +20,7 @@ struct EditTodayView: View {
 
     // MARK: - Environment
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var modelContext
     @AppStorage(AppTheme.storageKey) private var selectedTheme: AppTheme = .gym
     @AppStorage(UserProfile.sexKey) private var sex: String = "male"
 
@@ -347,6 +348,11 @@ struct EditTodayView: View {
         record.achievementTitle = selectedTheme.name(for: dailyAchievement, sex: sex)
         record.achievementEmoji = selectedTheme.emoji(for: dailyAchievement)
         record.points    = dailyAchievement.points
+
+        // Dia que estava vazio no calendário: o registro só entra no banco agora, ao salvar.
+        if record.modelContext == nil {
+            modelContext.insert(record)
+        }
 
         dismiss()
     }

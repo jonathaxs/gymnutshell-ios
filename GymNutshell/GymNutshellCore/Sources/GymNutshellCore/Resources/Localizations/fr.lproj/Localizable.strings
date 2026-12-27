@@ -125,6 +125,12 @@
 "achievements.weekday.footer" = "Moyenne de ton pourcentage pour chaque jour de la semaine, sur tous les jours enregistrés.";
 "achievements.empty.title" = "Aucun succès pour l'instant";
 "achievements.empty.description" = "En fin de journée, ton succès apparaîtra ici.";
+"achievements.empty.past.title" = "Aucun succès ce jour-là";
+"achievements.empty.past.description" = "Tu as oublié de le noter ? Il est encore temps.";
+"achievements.empty.past.add" = "Ajouter maintenant";
+"achievements.empty.expired.description" = "Tu peux modifier seulement les %d derniers jours.";
+"achievements.empty.future.title" = "Ce jour n'est pas encore arrivé";
+"achievements.empty.future.description" = "Du calme ! Même la créatine n'accélère pas le calendrier.";
 
 "achievements.daily.row.description" = "%d%% des objectifs quotidiens atteints.";
 
