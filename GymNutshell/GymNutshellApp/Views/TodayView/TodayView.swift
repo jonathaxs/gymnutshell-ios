@@ -406,12 +406,13 @@ struct TodayView: View {
         // 1) Salva o último dia real com os dados reais do usuário.
         finishSpecificDay(lastDate)
 
-        // 1b) Notifica o usuário sobre a conquista que ele desbloqueou no dia anterior.
+        // 1b) Registra no histórico a conquista do dia anterior (e avisa, se a meia-noite não avisou).
         //     O tier é computado com base nos intakes salvos (ainda não foram zerados).
-        NotificationManager.shared.fireAchievementUnlocked(
+        NotificationManager.shared.announceClosedDay(
+            lastDate,
+            level: dailyAchievement,
             tierName: selectedTheme.name(for: dailyAchievement),
-            emoji: selectedTheme.emoji(for: dailyAchievement),
-            date: lastDate
+            emoji: selectedTheme.emoji(for: dailyAchievement)
         )
 
         // 2) Reseta as métricas antes de preencher os dias perdidos.
@@ -432,6 +433,11 @@ struct TodayView: View {
                 points: missed.points
             )
             modelContext.insert(sadRecord)
+            NotificationManager.shared.announceClosedDay(
+                cursor, level: missed,
+                tierName: selectedTheme.name(for: missed), emoji: selectedTheme.emoji(for: missed),
+                missed: true
+            )
             cursor = calendar.date(byAdding: .day, value: 1, to: cursor)!
         }
 
@@ -1031,19 +1037,14 @@ struct TodayView: View {
                 checkIfNewDay()
                 applyPendingSupplementCheckIns()
                 checkWorkoutsFromHealth()
-            } else if newPhase == .background {
-                // Reagenda a notificação de conquista de meia-noite com o estado atual ,
-                // como o intake é manual via app, a última ida pra background reflete
-                // o que o usuário terá no fim do dia.
-                let tier = dailyAchievement
-                NotificationManager.shared.scheduleDailyAchievementAtMidnight(
-                    tierName: selectedTheme.name(for: tier),
-                    emoji: selectedTheme.emoji(for: tier),
-                    earnedOn: Date()
-                )
             }
         }
         .onReceive(Timer.publish(every: 60, on: .main, in: .common).autoconnect()) { _ in
+            checkIfNewDay()
+        }
+        // Toque no aviso "esqueceu de marcar?": o dia anterior precisa existir antes de a edição abrir.
+        .onReceive(NotificationCenter.default.publisher(for: .gaCloseDayIfNeeded)) { _ in
+            reloadGoalStores()
             checkIfNewDay()
         }
         // "Tomei" na notificação de suplemento com o app aberto: mostra o check-in na hora.

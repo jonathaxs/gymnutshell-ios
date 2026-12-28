@@ -601,6 +601,8 @@
 "notifications.kind.achievement.title"      = "Dagprestatie";
 "notifications.kind.achievement.description" = "Meldt om middernacht welke prestatie je die dag hebt behaald.";
 "notifications.kind.achievement.body"       = "Je sloot de dag af als %@.";
+"notifications.kind.achievement.forgot.title" = "Vergeten in te vullen?";
+"notifications.kind.achievement.forgot.body"  = "Bewerk je dagprestatie.";
 
 "notifications.kind.appleHealth.title"      = "Apple Gezondheid";
 "notifications.kind.appleHealth.description" = "Bevestigt gegevens die zijn gesynchroniseerd met Apple Gezondheid.";

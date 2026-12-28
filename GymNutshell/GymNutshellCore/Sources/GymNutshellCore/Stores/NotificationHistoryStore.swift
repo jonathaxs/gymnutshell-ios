@@ -33,14 +33,15 @@ public final class NotificationHistoryStore {
         title: String,
         body: String,
         route: NotificationRoute,
-        achievementDate: Date? = nil
+        achievementDate: Date? = nil,
+        timestamp: Date = Date()
     ) {
         let entry = NotificationHistoryEntry(
             id: UUID(),
             kindRaw: kind.rawValue,
             title: title,
             body: body,
-            timestamp: Date(),
+            timestamp: timestamp,
             routeRaw: route.rawValue,
             achievementDate: achievementDate
         )

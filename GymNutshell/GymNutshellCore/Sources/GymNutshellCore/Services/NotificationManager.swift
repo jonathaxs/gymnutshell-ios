@@ -18,6 +18,8 @@ import UserNotifications
 extension Notification.Name {
     public static let gaNotificationRoute      = Notification.Name("ga.notificationRoute")
     public static let gaAchievementsShowToday  = Notification.Name("ga.achievementsShowToday")
+    /// Pede pra Hoje fechar o dia anterior agora, antes de abrir a edição dele.
+    public static let gaCloseDayIfNeeded       = Notification.Name("ga.closeDayIfNeeded")
 }
 
 // MARK: - NotificationManager
@@ -33,6 +35,15 @@ public final class NotificationManager: NSObject, UNUserNotificationCenterDelega
 
     // Identifiers já gravados no histórico nesta sessão, evita duplicatas entre willPresent e didReceive.
     private var loggedNotificationIdentifiers: Set<String> = []
+
+    // Toque que abriu o app do zero: chega antes de a MainView existir pra ouvir o evento.
+    private var pendingRouteInfo: [String: Any]?
+
+    /// Devolve (uma vez só) o destino de um toque que ainda ninguém tratou.
+    public func takePendingRoute() -> [String: Any]? {
+        defer { pendingRouteInfo = nil }
+        return pendingRouteInfo
+    }
 
     // MARK: - Setup
 
@@ -79,6 +90,7 @@ public final class NotificationManager: NSObject, UNUserNotificationCenterDelega
             if let ts = request.content.userInfo["achievementDate"] as? Double {
                 userInfo["achievementDate"] = ts
             }
+            pendingRouteInfo = userInfo
             NotificationCenter.default.post(
                 name: .gaNotificationRoute,
                 object: nil,
@@ -180,6 +192,10 @@ public final class NotificationManager: NSObject, UNUserNotificationCenterDelega
             Task { @MainActor in self.rescheduleDayEndingReminder(force: true) }
             return
         }
+        if kind == .achievement {
+            Task { @MainActor in self.rescheduleDayClosedAlerts(force: true) }
+            return
+        }
         guard kind.isIntervalBased else { return }
 
         // Creatina é check-in: avisa por horário, não por intervalo.
@@ -266,6 +282,7 @@ public final class NotificationManager: NSObject, UNUserNotificationCenterDelega
             await MainActor.run {
                 rescheduleSupplementReminders(force: true)
                 rescheduleDayEndingReminder(force: true)
+                rescheduleDayClosedAlerts(force: true)
             }
         }
     }
@@ -305,6 +322,7 @@ public final class NotificationManager: NSObject, UNUserNotificationCenterDelega
                 guard !Task.isCancelled else { return }
                 self.rescheduleSupplementReminders()
                 self.rescheduleDayEndingReminder()
+                self.rescheduleDayClosedAlerts()
             }
         }
     }
@@ -445,24 +463,52 @@ public final class NotificationManager: NSObject, UNUserNotificationCenterDelega
         }
     }
 
-    public func fireAchievementUnlocked(tierName: String, emoji: String, date: Date = Date()) {
+    /// Registra um dia que fechou no histórico e avisa, a não ser que o aviso da meia-noite
+    /// já tenha feito isso.
+    /// - Parameter missed: dia em que o app nem foi aberto, só entra no histórico se foi avisado.
+    public func announceClosedDay(
+        _ date: Date, level: DailyAchievement, tierName: String, emoji: String, missed: Bool = false
+    ) {
         guard NotificationPreferences.isEnabled(.achievement) else { return }
-        let title = String(localized: "notifications.kind.achievement.title", bundle: .gymNutshellCore)
-        let body = achievementBody(tierName: tierName, emoji: emoji)
-        scheduleImmediate(
-            identifier: "notif.achievement.\(Int(Date().timeIntervalSince1970))",
-            title: title,
-            body: body,
-            route: .achievementsToday,
-            achievementDate: date,
-            sound: NotificationPreferences.sound(for: .achievement).systemSound
-        )
-        Task { @MainActor in
-            NotificationHistoryStore.shared.append(
-                kind: .achievement, title: title, body: body,
-                route: .achievementsToday, achievementDate: date
+        let alreadyAlerted = DayClosedAlertLog.contains(date)
+        guard alreadyAlerted || !missed else { return }
+
+        let text = closedDayText(level: level, tierName: tierName, emoji: emoji)
+        if !alreadyAlerted {
+            scheduleImmediate(
+                identifier: "notif.achievement.\(Int(Date().timeIntervalSince1970))",
+                title: text.title,
+                body: text.body,
+                route: text.route,
+                achievementDate: date,
+                sound: NotificationPreferences.sound(for: .achievement).systemSound
             )
         }
+        let timestamp = alreadyAlerted ? DayClosedAlertPlanner.fireDate(closing: date) : nil
+        Task { @MainActor in
+            NotificationHistoryStore.shared.append(
+                kind: .achievement, title: text.title, body: text.body,
+                route: text.route, achievementDate: date, timestamp: timestamp ?? Date()
+            )
+        }
+    }
+
+    private typealias ClosedDayText = (title: String, body: String, route: NotificationRoute)
+
+    /// Nível 1 vira "esqueceu de marcar?" e abre a edição do dia; os outros mostram a conquista.
+    private func closedDayText(level: DailyAchievement, tierName: String, emoji: String) -> ClosedDayText {
+        if level == .level1 {
+            return (
+                String(localized: "notifications.kind.achievement.forgot.title", bundle: .gymNutshellCore),
+                String(localized: "notifications.kind.achievement.forgot.body", bundle: .gymNutshellCore),
+                .achievementsEdit
+            )
+        }
+        return (
+            String(localized: "notifications.kind.achievement.title", bundle: .gymNutshellCore),
+            achievementBody(tierName: tierName, emoji: emoji),
+            .achievementsToday
+        )
     }
 
     /// "Você fechou o dia como Monstro!", com o emoji do nível na frente só se a opção estiver ligada.
@@ -527,41 +573,71 @@ public final class NotificationManager: NSObject, UNUserNotificationCenterDelega
 
     // MARK: - Agendamento da conquista de meia-noite
 
-    private static let midnightAchievementId = "notif.achievement.midnight"
+    /// Identifier único usado até a 2.0, limpo pra não avisar em dobro depois de atualizar.
+    private static let legacyMidnightId = "notif.achievement.midnight"
 
-    public func scheduleDailyAchievementAtMidnight(tierName: String, emoji: String, earnedOn: Date = Date()) {
-        guard NotificationPreferences.isEnabled(.achievement) else {
-            center.removePendingNotificationRequests(withIdentifiers: [Self.midnightAchievementId])
-            return
+    @MainActor private var lastDayClosedSignature: String?
+    @MainActor private var dayClosedTask: Task<Void, Never>?
+
+    /// Reagenda os avisos da meia-noite: o dia de hoje, com o nível atual, e os próximos sem uso.
+    /// Só mexe nos pendentes quando o plano muda, a não ser com `force`.
+    @MainActor
+    public func rescheduleDayClosedAlerts(force: Bool = false) {
+        let defaults = UserDefaults.standard
+        var plan: [PlannedDayClosedAlert] = []
+        if NotificationPreferences.isEnabled(.achievement),
+           defaults.bool(forKey: UserProfile.didCompleteOnboardingKey) {
+            let openDay = AppDateFormatters.dayKey.date(from: defaults.string(forKey: "lastFinishedDate") ?? "")
+            plan = DayClosedAlertPlanner.plan(openDay: openDay ?? Date(), level: TodayProgress.level())
         }
 
-        center.removePendingNotificationRequests(withIdentifiers: [Self.midnightAchievementId])
+        let theme = AppTheme(rawValue: defaults.string(forKey: AppTheme.storageKey) ?? "") ?? .gym
+        let sound = NotificationPreferences.sound(for: .achievement)
+        let messages = plan.map { alert in
+            closedDayText(level: alert.level, tierName: theme.name(for: alert.level), emoji: theme.emoji(for: alert.level))
+        }
+        let signature = (zip(plan, messages).map { "\($0.identifier)|\($1.title)|\($1.body)" } + [sound.rawValue])
+            .joined(separator: "\n")
+        guard force || signature != lastDayClosedSignature else { return }
+        lastDayClosedSignature = signature
 
-        let calendar = Calendar.current
-        guard let startOfTomorrow = calendar.date(
-            byAdding: .day, value: 1,
-            to: calendar.startOfDay(for: earnedOn)
-        ) else { return }
-        let fireDate = startOfTomorrow.addingTimeInterval(5)
+        // Em fila, igual aos outros: um reagendamento não atropela o outro.
+        let previous = dayClosedTask
+        dayClosedTask = Task {
+            await previous?.value
+            await self.applyDayClosedPlan(plan, messages: messages, sound: sound)
+        }
+    }
 
-        let components = calendar.dateComponents([.year, .month, .day, .hour, .minute, .second], from: fireDate)
-        let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: false)
+    private func applyDayClosedPlan(
+        _ plan: [PlannedDayClosedAlert], messages: [ClosedDayText], sound: NotificationSound
+    ) async {
+        let pending = await center.pendingNotificationRequests().map(\.identifier)
+        let stale = DayClosedAlertPlanner.staleIdentifiers(pending: pending, plan: plan)
+        center.removePendingNotificationRequests(withIdentifiers: stale + [Self.legacyMidnightId])
 
-        let content = UNMutableNotificationContent()
-        content.title = String(localized: "notifications.kind.achievement.title", bundle: .gymNutshellCore)
-        content.body = achievementBody(tierName: tierName, emoji: emoji)
-        content.sound = NotificationPreferences.sound(for: .achievement).systemSound
-        content.userInfo = [
-            "route": NotificationRoute.achievementsToday.rawValue,
-            "achievementDate": earnedOn.timeIntervalSince1970
-        ]
-
-        let request = UNNotificationRequest(
-            identifier: Self.midnightAchievementId,
-            content: content,
-            trigger: trigger
-        )
-        center.add(request) { _ in }
+        let status = await authorizationStatus()
+        guard status == .authorized || status == .provisional else {
+            DayClosedAlertLog.update(plan: [])
+            return
+        }
+        for (alert, text) in zip(plan, messages) {
+            let content = UNMutableNotificationContent()
+            content.title = text.title
+            content.body = text.body
+            content.sound = sound.systemSound
+            content.userInfo = [
+                "route": text.route.rawValue,
+                "achievementDate": alert.day.timeIntervalSince1970
+            ]
+            let components = Calendar.current.dateComponents(
+                [.year, .month, .day, .hour, .minute, .second], from: alert.fireDate
+            )
+            let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: false)
+            // Mesmo identifier por dia: adicionar de novo substitui o pendente.
+            try? await center.add(UNNotificationRequest(identifier: alert.identifier, content: content, trigger: trigger))
+        }
+        DayClosedAlertLog.update(plan: plan)
     }
 
     // MARK: - Núcleo de agendamento

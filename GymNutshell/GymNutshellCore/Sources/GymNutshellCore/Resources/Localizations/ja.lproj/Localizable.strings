@@ -600,6 +600,8 @@
 "notifications.kind.achievement.title"      = "毎日の成果";
 "notifications.kind.achievement.description" = "深夜0時に、その日にアンロックされた成果を通知します。";
 "notifications.kind.achievement.body"       = "今日は「%@」を達成しました。";
+"notifications.kind.achievement.forgot.title" = "記録し忘れましたか？";
+"notifications.kind.achievement.forgot.body"  = "その日の成果を編集しましょう。";
 
 "notifications.kind.appleHealth.title"      = "ヘルスケア";
 "notifications.kind.appleHealth.description" = "ヘルスケアと同期された記録を確認します。";

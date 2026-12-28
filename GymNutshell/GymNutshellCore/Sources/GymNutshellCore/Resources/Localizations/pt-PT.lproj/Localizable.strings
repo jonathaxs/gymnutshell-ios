@@ -648,6 +648,8 @@
 "notifications.kind.achievement.title"      = "Conquista do dia";
 "notifications.kind.achievement.description" = "Notifica, à meia-noite, a conquista desbloqueada no dia.";
 "notifications.kind.achievement.body"       = "Terminaste o dia como %@.";
+"notifications.kind.achievement.forgot.title" = "Esqueceste-te de registar?";
+"notifications.kind.achievement.forgot.body"  = "Edita a conquista do dia.";
 
 "notifications.kind.appleHealth.title"      = "App Saúde";
 "notifications.kind.appleHealth.description" = "Confirma registos sincronizados com a app Saúde.";

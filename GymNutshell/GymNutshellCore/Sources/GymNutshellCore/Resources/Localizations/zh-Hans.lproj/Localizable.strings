@@ -598,6 +598,8 @@
 "notifications.kind.achievement.title"      = "每日成就";
 "notifications.kind.achievement.description" = "在午夜通知当天解锁的成就。";
 "notifications.kind.achievement.body"       = "你今天达成了“%@”。";
+"notifications.kind.achievement.forgot.title" = "忘记记录了吗？";
+"notifications.kind.achievement.forgot.body"  = "编辑当天的成就吧。";
 
 "notifications.kind.appleHealth.title"      = "Apple 健康";
 "notifications.kind.appleHealth.description" = "确认已与 Apple 健康同步的记录。";

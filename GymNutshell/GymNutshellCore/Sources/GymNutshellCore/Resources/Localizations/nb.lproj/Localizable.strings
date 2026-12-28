@@ -598,6 +598,8 @@
 "notifications.kind.achievement.title"      = "Dagens prestasjon";
 "notifications.kind.achievement.description" = "Varsler ved midnatt om prestasjonen du låste opp for dagen.";
 "notifications.kind.achievement.body"       = "Du avsluttet dagen som %@.";
+"notifications.kind.achievement.forgot.title" = "Glemte du å registrere?";
+"notifications.kind.achievement.forgot.body"  = "Rediger dagens prestasjon.";
 
 "notifications.kind.appleHealth.title"      = "Apple Helse";
 "notifications.kind.appleHealth.description" = "Bekrefter registreringer synkronisert med Apple Helse.";

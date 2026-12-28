@@ -629,6 +629,8 @@
 "notifications.kind.achievement.title"      = "Logro diario";
 "notifications.kind.achievement.description" = "Notifica, a medianoche, el logro desbloqueado en el día.";
 "notifications.kind.achievement.body"       = "Terminaste el día como %@.";
+"notifications.kind.achievement.forgot.title" = "¿Olvidaste registrar tu día?";
+"notifications.kind.achievement.forgot.body"  = "Edita el logro del día.";
 
 "notifications.kind.appleHealth.title"      = "Salud de Apple";
 "notifications.kind.appleHealth.description" = "Confirma las entradas sincronizadas con Salud de Apple.";

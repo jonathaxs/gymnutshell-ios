@@ -606,6 +606,8 @@
 "notifications.kind.achievement.title"      = "Tageserfolg";
 "notifications.kind.achievement.description" = "Informiert um Mitternacht über den erreichten Erfolg des Tages.";
 "notifications.kind.achievement.body"       = "Du hast den Tag als %@ abgeschlossen.";
+"notifications.kind.achievement.forgot.title" = "Eintrag vergessen?";
+"notifications.kind.achievement.forgot.body"  = "Bearbeite den Tageserfolg.";
 
 "notifications.kind.appleHealth.title"      = "Apple Health";
 "notifications.kind.appleHealth.description" = "Bestätigt mit Apple Health synchronisierte Einträge.";

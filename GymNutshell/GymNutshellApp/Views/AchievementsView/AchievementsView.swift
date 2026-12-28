@@ -23,6 +23,7 @@ struct AchievementsView: View {
     @Query(sort: \DailyRecord.date, order: .reverse) private var records: [DailyRecord]
 
     @Environment(\.modelContext) private var modelContext
+    @Environment(AppRouter.self) private var router
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AppStorage(AppTheme.storageKey) private var selectedTheme: AppTheme = .gym
     @AppStorage(AppAccentColor.storageKey) private var storedColorRaw: String = AppAccentColor.blue.rawValue
@@ -193,6 +194,20 @@ struct AchievementsView: View {
         ))
     }
 
+    /// Abre a edição do dia pedido pela notificação. Sem registro (apagado) ou fora do prazo,
+    /// fica só o dia escolhido no calendário.
+    private func openRequestedEdit() {
+        guard let day = router.dayToEdit else { return }
+        router.dayToEdit = nil
+        let start = Calendar.current.startOfDay(for: day)
+        guard let end = Calendar.current.date(byAdding: .day, value: 1, to: start) else { return }
+        // Busca direto no banco: a @Query pode ainda não ter o dia que acabou de ser criado.
+        let descriptor = FetchDescriptor<DailyRecord>(predicate: #Predicate { $0.date >= start && $0.date < end })
+        guard let record = try? modelContext.fetch(descriptor).first, canEdit(record) else { return }
+        showBonusInfoSheet = false
+        activeSheet = .edit(record)
+    }
+
     private func dailyAchievement(for record: DailyRecord) -> DailyAchievement {
         // Usa o emoji salvo como fonte da verdade pro nível histórico.
         // Isso evita inconsistências quando `percent` é arredondado perto dos limiares.
@@ -343,7 +358,9 @@ struct AchievementsView: View {
             requestedFilterMode = FilterMode.day.rawValue
             selectedDate = Date(timeIntervalSince1970: storedSelectedDateTimestamp)
             visibleMonthDate = startOfMonth(for: selectedDate)
+            openRequestedEdit()
         }
+        .onChange(of: router.dayToEdit) { openRequestedEdit() }
         .onChange(of: selectedDate) { _, newValue in
             storedSelectedDateTimestamp = newValue.timeIntervalSince1970
             visibleMonthDate = startOfMonth(for: newValue)
@@ -465,5 +482,6 @@ struct AchievementsView: View {
 
 #Preview {
     AchievementsView()
+        .environment(AppRouter())
         .modelContainer(for: DailyRecord.self, inMemory: true)
 }

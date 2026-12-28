@@ -83,6 +83,13 @@ public enum TodayProgress {
         return values
     }
 
+    /// Nível do dia em andamento, igual ao do anel da Hoje.
+    public static func level(defaults: UserDefaults = .standard) -> DailyAchievement {
+        let values = values(defaults: defaults)
+        guard !values.isEmpty else { return .level1 }
+        return .from(progress: values.reduce(0, +) / Double(values.count))
+    }
+
     /// True quando todas as metas de hoje estão em 100%. Se o app ainda não abriu hoje, os
     /// valores salvos são de ontem e o dia conta como incompleto.
     public static func isComplete(now: Date = Date(), defaults: UserDefaults = .standard) -> Bool {

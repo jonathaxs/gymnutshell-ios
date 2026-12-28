@@ -598,6 +598,8 @@
 "notifications.kind.achievement.title"      = "Dagens prestation";
 "notifications.kind.achievement.description" = "Visar vid midnatt vilken prestation du låste upp under dagen.";
 "notifications.kind.achievement.body"       = "Du avslutade dagen som %@.";
+"notifications.kind.achievement.forgot.title" = "Glömde du att registrera?";
+"notifications.kind.achievement.forgot.body"  = "Redigera dagens prestation.";
 
 "notifications.kind.appleHealth.title"      = "Apple Hälsa";
 "notifications.kind.appleHealth.description" = "Bekräftar poster som synkats med Apple Hälsa.";

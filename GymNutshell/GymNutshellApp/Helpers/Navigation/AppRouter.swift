@@ -46,6 +46,10 @@ final class AppRouter {
     /// Caminho dentro da sheet (ex.: Histórico → Conquistas de um dia).
     var sheetPath: [AppRoute] = []
 
+    /// Dia que as Conquistas devem abrir direto na edição (aviso "esqueceu de marcar?").
+    /// A AchievementsView lê uma vez e apaga.
+    var dayToEdit: Date?
+
     /// Com uma sheet aberta, empilha dentro dela. Sem sheet, Histórico e Conquistas abrem em
     /// sheet e o resto empilha no stack raiz. Ajustes sempre é página: fecha a sheet antes.
     func open(_ route: AppRoute) {

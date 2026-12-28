@@ -625,6 +625,8 @@
 "notifications.kind.achievement.title"      = "Traguardo del giorno";
 "notifications.kind.achievement.description" = "Notifica, a mezzanotte, il traguardo sbloccato per la giornata.";
 "notifications.kind.achievement.body"       = "Hai concluso la giornata come %@.";
+"notifications.kind.achievement.forgot.title" = "Hai dimenticato di segnare?";
+"notifications.kind.achievement.forgot.body"  = "Modifica il traguardo del giorno.";
 
 "notifications.kind.appleHealth.title"      = "Apple Salute";
 "notifications.kind.appleHealth.description" = "Conferma le voci sincronizzate con Apple Salute.";

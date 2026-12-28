@@ -597,6 +597,8 @@
 "notifications.kind.achievement.title"      = "Daily achievement";
 "notifications.kind.achievement.description" = "Notifies, at midnight, the achievement unlocked for the day.";
 "notifications.kind.achievement.body"       = "You finished the day as %@.";
+"notifications.kind.achievement.forgot.title" = "Forgot to log your day?";
+"notifications.kind.achievement.forgot.body"  = "Edit your daily achievement.";
 
 "notifications.kind.appleHealth.title"      = "Apple Health";
 "notifications.kind.appleHealth.description" = "Confirms entries synced with Apple Health.";

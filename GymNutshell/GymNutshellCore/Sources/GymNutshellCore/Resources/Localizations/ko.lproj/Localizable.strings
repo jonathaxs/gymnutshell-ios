@@ -600,6 +600,8 @@
 "notifications.kind.achievement.title"      = "오늘의 업적";
 "notifications.kind.achievement.description" = "자정에 오늘 잠금 해제된 업적을 알려줘요.";
 "notifications.kind.achievement.body"       = "오늘 하루를 %@ 등급으로 마무리했어요.";
+"notifications.kind.achievement.forgot.title" = "기록을 깜빡했나요?";
+"notifications.kind.achievement.forgot.body"  = "그날의 업적을 수정하세요.";
 
 "notifications.kind.appleHealth.title"      = "Apple 건강";
 "notifications.kind.appleHealth.description" = "Apple 건강과 동기화된 기록을 알려줘요.";

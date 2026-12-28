@@ -631,6 +631,8 @@
 "notifications.kind.achievement.title"      = "Dzienne osiągnięcie";
 "notifications.kind.achievement.description" = "Powiadamia o północy o odblokowanym osiągnięciu dnia.";
 "notifications.kind.achievement.body"       = "Kończysz dzień jako %@.";
+"notifications.kind.achievement.forgot.title" = "Brak wpisu?";
+"notifications.kind.achievement.forgot.body"  = "Edytuj osiągnięcie dnia.";
 
 "notifications.kind.appleHealth.title"      = "Apple Zdrowie";
 "notifications.kind.appleHealth.description" = "Potwierdza wpisy zsynchronizowane z Apple Zdrowie.";

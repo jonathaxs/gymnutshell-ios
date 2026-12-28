@@ -83,34 +83,51 @@ struct MainView: View {
         }
         // Deep-link a partir de notificações: troca o caminho do stack.
         .onReceive(NotificationCenter.default.publisher(for: .gaNotificationRoute)) { note in
-            guard
-                let raw = note.userInfo?["route"] as? String,
-                let route = NotificationRoute(rawValue: raw)
-            else { return }
-            switch route {
-            case .today:
-                router.reset()
-            case .achievementsToday:
-                // Pré-seta o filtro de dia antes de abrir a página, a AchievementsView lê esses
-                // valores no onAppear e também escuta o sub-evento abaixo (se já estiver aberta).
-                // Se a notificação carrega a data da conquista, usa ela (senão cai pra hoje).
-                let achievementTs = note.userInfo?["achievementDate"] as? Double
-                    ?? Date().timeIntervalSince1970
-                UserDefaults.standard.set("day", forKey: UserProfile.achievementsFilterModeKey)
-                UserDefaults.standard.set(achievementTs, forKey: UserProfile.achievementsSelectedDateKey)
-                router.reset(sheet: .achievements)
-                NotificationCenter.default.post(
-                    name: .gaAchievementsShowToday,
-                    object: nil,
-                    userInfo: ["achievementDate": achievementTs]
-                )
-            case .backup:
-                router.reset(to: [.settings, .settingsBackup])
-            case .settingsGoals:
-                router.reset(to: [.settings, .settingsGoals])
-            case .settingsControls:
-                router.reset(to: [.settings, .settingsControls])
+            _ = NotificationManager.shared.takePendingRoute()
+            openNotificationRoute(note.userInfo ?? [:])
+        }
+        // App aberto do zero pelo toque: o evento acima já passou, então lê o que ficou guardado.
+        .onAppear {
+            if let userInfo = NotificationManager.shared.takePendingRoute() {
+                openNotificationRoute(userInfo)
             }
+        }
+    }
+
+    // MARK: - Notificações
+
+    private func openNotificationRoute(_ userInfo: [AnyHashable: Any]) {
+        guard
+            let raw = userInfo["route"] as? String,
+            let route = NotificationRoute(rawValue: raw)
+        else { return }
+        switch route {
+        case .today:
+            router.reset()
+        case .achievementsToday, .achievementsEdit:
+            // Pré-seta o filtro de dia antes de abrir a página, a AchievementsView lê esses
+            // valores no onAppear e também escuta o sub-evento abaixo (se já estiver aberta).
+            // Se a notificação carrega a data da conquista, usa ela (senão cai pra hoje).
+            let achievementTs = userInfo["achievementDate"] as? Double
+                ?? Date().timeIntervalSince1970
+            UserDefaults.standard.set("day", forKey: UserProfile.achievementsFilterModeKey)
+            UserDefaults.standard.set(achievementTs, forKey: UserProfile.achievementsSelectedDateKey)
+            if route == .achievementsEdit {
+                NotificationCenter.default.post(name: .gaCloseDayIfNeeded, object: nil)
+                router.dayToEdit = Date(timeIntervalSince1970: achievementTs)
+            }
+            router.reset(sheet: .achievements)
+            NotificationCenter.default.post(
+                name: .gaAchievementsShowToday,
+                object: nil,
+                userInfo: ["achievementDate": achievementTs]
+            )
+        case .backup:
+            router.reset(to: [.settings, .settingsBackup])
+        case .settingsGoals:
+            router.reset(to: [.settings, .settingsGoals])
+        case .settingsControls:
+            router.reset(to: [.settings, .settingsControls])
         }
     }
 

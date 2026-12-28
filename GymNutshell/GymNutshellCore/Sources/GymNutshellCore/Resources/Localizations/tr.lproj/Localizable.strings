@@ -600,6 +600,8 @@
 "notifications.kind.achievement.title"      = "Günlük başarı";
 "notifications.kind.achievement.description" = "Gece yarısı, gün boyunca açılan başarıyı bildirir.";
 "notifications.kind.achievement.body"       = "Günü %@ olarak tamamladın.";
+"notifications.kind.achievement.forgot.title" = "Kaydetmeyi mi unuttun?";
+"notifications.kind.achievement.forgot.body"  = "Günün başarısını düzenle.";
 
 "notifications.kind.appleHealth.title"      = "Apple Sağlık";
 "notifications.kind.appleHealth.description" = "Apple Sağlık ile senkronize edilen kayıtları doğrular.";

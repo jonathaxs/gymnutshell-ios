@@ -618,6 +618,8 @@
 "notifications.kind.achievement.title"      = "Realizarea zilei";
 "notifications.kind.achievement.description" = "Te anunță, la miezul nopții, ce realizare ai deblocat în acea zi.";
 "notifications.kind.achievement.body"       = "Ai încheiat ziua ca %@.";
+"notifications.kind.achievement.forgot.title" = "Ai uitat să notezi?";
+"notifications.kind.achievement.forgot.body"  = "Editează realizarea zilei.";
 
 "notifications.kind.appleHealth.title"      = "Apple Sănătate";
 "notifications.kind.appleHealth.description" = "Confirmă înregistrările sincronizate cu Apple Sănătate.";

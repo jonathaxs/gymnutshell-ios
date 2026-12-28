@@ -629,6 +629,8 @@
 "notifications.kind.achievement.title"      = "Succès du jour";
 "notifications.kind.achievement.description" = "Notifie, à minuit, le succès débloqué dans la journée.";
 "notifications.kind.achievement.body"       = "Tu as terminé la journée en tant que %@.";
+"notifications.kind.achievement.forgot.title" = "Tu as oublié de noter ta journée ?";
+"notifications.kind.achievement.forgot.body"  = "Modifie le succès du jour.";
 
 "notifications.kind.appleHealth.title"      = "Apple Santé";
 "notifications.kind.appleHealth.description" = "Confirme les données synchronisées avec Apple Santé.";

@@ -737,3 +737,53 @@ private func historico(_ count: Int, _ cal: Calendar, percent: (Int, Date) -> In
     #expect(CalendarDayStatus(date: yesterday, now: now, calendar: calendar) == .editable)
     #expect(CalendarDayStatus(date: now, now: yesterday, calendar: calendar) == .future)
 }
+
+// MARK: - Aviso da meia-noite (conquista do dia que fechou)
+
+private func diasDoPlano(_ plano: [PlannedDayClosedAlert]) -> [Int] {
+    plano.map { Calendar.current.component(.day, from: $0.day) }
+}
+
+@Test func avisoDaMeiaNoiteCobreHojeEMaisTresDiasSemUso() {
+    let plano = DayClosedAlertPlanner.plan(now: dataFixa(1, 10, 0), openDay: dataFixa(1, 0, 0), level: .level4)
+    #expect(diasDoPlano(plano) == [1, 2, 3, 4])
+    #expect(plano.map(\.level) == [.level4, .level1, .level1, .level1])
+    // O aviso do dia 1 sai logo depois da meia-noite, já no dia 2.
+    #expect(plano[0].fireDate == dataFixa(2, 0, 0).addingTimeInterval(5))
+}
+
+@Test func avisoDaMeiaNoiteNaoPassaDeTresEsquecidosSeguidos() {
+    let plano = DayClosedAlertPlanner.plan(now: dataFixa(1, 10, 0), openDay: dataFixa(1, 0, 0), level: .level1)
+    #expect(diasDoPlano(plano) == [1, 2, 3])
+}
+
+@Test func avisoDaMeiaNoiteNaoSeEstendeSemAbrirOApp() {
+    // Reagendado em segundo plano no dia 3, com o app aberto pela última vez no dia 1.
+    let plano = DayClosedAlertPlanner.plan(now: dataFixa(3, 10, 0), openDay: dataFixa(1, 0, 0), level: .level4)
+    #expect(diasDoPlano(plano) == [3, 4])
+    #expect(DayClosedAlertPlanner.plan(now: dataFixa(9, 10, 0), openDay: dataFixa(1, 0, 0), level: .level4).isEmpty)
+}
+
+@Test func limpezaDaMeiaNoiteNaoApagaODiaQueAcabouDeFechar() {
+    let id = { DayClosedAlertPlanner.identifier(for: dataFixa($0, 12, 0)) }
+    let agora = dataFixa(2, 0, 0).addingTimeInterval(2)
+    let sobra = DayClosedAlertPlanner.staleIdentifiers(
+        pending: [id(1), id(2), id(3), "notif.water.1"], plan: [], now: agora
+    )
+    #expect(sobra == [id(2), id(3)])
+}
+
+@Test func diaJaAvisadoContinuaRegistradoDepoisDeFechar() {
+    let suite = "test.dayClosed.\(UUID().uuidString)"
+    let defaults = UserDefaults(suiteName: suite)!
+    defer { defaults.removePersistentDomain(forName: suite) }
+
+    let plano = DayClosedAlertPlanner.plan(now: dataFixa(1, 10, 0), openDay: dataFixa(1, 0, 0), level: .level2)
+    DayClosedAlertLog.update(plan: plano, now: dataFixa(1, 10, 0), defaults: defaults)
+    #expect(DayClosedAlertLog.contains(dataFixa(1, 0, 0), defaults: defaults))
+
+    // No dia 2 o aviso foi desligado: o dia 1 já foi avisado, o 2 não vai mais ser.
+    DayClosedAlertLog.update(plan: [], now: dataFixa(2, 9, 0), defaults: defaults)
+    #expect(DayClosedAlertLog.contains(dataFixa(1, 0, 0), defaults: defaults))
+    #expect(!DayClosedAlertLog.contains(dataFixa(2, 0, 0), defaults: defaults))
+}
